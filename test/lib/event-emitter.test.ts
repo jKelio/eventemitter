@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { EventEmitter } from '../../src';
+import { EventEmitter } from '../../src/index.js';
 
 describe('EventEmitter', () => {
   it('should be creatable', () => {
@@ -50,6 +50,29 @@ describe('EventEmitter', () => {
     await emitter.emit('test');
 
     expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('should keep other handlers of the same event after unsubscribe', async () => {
+    const emitter = new EventEmitter<(...args: unknown[]) => void>();
+    const removed = vi.fn();
+    const kept = vi.fn();
+
+    emitter.subscribe('test', removed);
+    emitter.subscribe('test', kept);
+    emitter.unsubscribe('test', removed);
+    await emitter.emit('test', 'data');
+
+    expect(removed).not.toHaveBeenCalled();
+    expect(kept).toHaveBeenCalledWith('data');
+  });
+
+  it('should reject when a handler throws', async () => {
+    const emitter = new EventEmitter<(...args: unknown[]) => void>();
+    emitter.subscribe('test', () => {
+      throw new Error('boom');
+    });
+
+    await expect(emitter.emit('test')).rejects.toThrow('boom');
   });
 
   it('should unsubscribe all handlers for a named event', async () => {

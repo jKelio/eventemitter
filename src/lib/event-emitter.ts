@@ -1,6 +1,6 @@
-import { EmitterSubject } from "./emitter-subject";
-import { EventObserver, EventObserverFactory } from "@jkelio/event-observer";
-import { createName } from "./utils";
+import type { EmitterSubject } from './emitter-subject.js';
+import { EventObserver } from './event-observer.js';
+import { createName } from './utils.js';
 
 export class EventEmitter<T> {
   private subjects: EmitterSubject<T>;
@@ -10,10 +10,7 @@ export class EventEmitter<T> {
   }
 
   private getOrCreate(fnName: string): EventObserver<T> {
-    this.subjects[fnName] ||
-      (this.subjects[fnName] =
-        EventObserverFactory.createEventObserver() as EventObserver<T>);
-    return this.subjects[fnName];
+    return (this.subjects[fnName] ??= new EventObserver<T>());
   }
 
   public subscribe(name: string, handler: T): void {
@@ -21,12 +18,10 @@ export class EventEmitter<T> {
   }
 
   public unsubscribe(name: string, handler: T): void {
-    const fnName = createName(name);
-    this.getOrCreate(fnName).unsubscribe(handler);
-    delete this.subjects[fnName];
+    this.getOrCreate(createName(name)).unsubscribe(handler);
   }
 
-  public unsubscribeAll(name: string = ""): void {
+  public unsubscribeAll(name: string = ''): void {
     if (!name.length) this.subjects = {};
     this.getOrCreate(createName(name)).unsubscribeAll();
   }
