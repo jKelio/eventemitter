@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { EventEmitter } from '../../src';
+import { EventEmitter } from '../../src/index.js';
 
 describe('EventEmitter', () => {
   it('should be creatable', () => {

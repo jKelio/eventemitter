@@ -1,4 +1,4 @@
-import { EventSubject } from "./event-subject";
+import type { EventSubject } from './event-subject.js';
 
 export class EventObserver<T> implements EventSubject<T> {
   private observables: T[] = [];
@@ -21,9 +21,7 @@ export class EventObserver<T> implements EventSubject<T> {
     try {
       this.observables.forEach((observable) => {
         observedValues.push(
-          Promise.resolve(
-            observable instanceof Function ? observable(...args) : observable,
-          ),
+          Promise.resolve(observable instanceof Function ? observable(...args) : observable),
         );
       });
     } catch (error) {

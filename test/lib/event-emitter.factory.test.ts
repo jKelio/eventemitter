@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { EventEmitterFactory, EventEmitter } from '../../src';
+import { EventEmitterFactory, EventEmitter } from '../../src/index.js';
 
 describe('EventEmitterFactory', () => {
   it('should create an instance of EventEmitter', () => {

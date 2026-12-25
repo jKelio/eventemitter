@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [22.x, 24.x]
 
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm install
+      - run: npm ci
       - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Smoke test ESM and CJS output
+        run: |
+          node --input-type=module -e "import { EventEmitter } from '@jkelio/event-emitter'; new EventEmitter()"
+          node -e "const { EventEmitter } = require('@jkelio/event-emitter'); new EventEmitter()"

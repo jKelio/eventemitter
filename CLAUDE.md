@@ -6,9 +6,11 @@ EventEmitter (`@jkelio/event-emitter`) is a TypeScript library for event-driven 
 
 ## Commands
 
-- **Build**: `npm run build` — cleans `dist/` and compiles TypeScript
-- **Test**: `npm run test` — runs Mocha + Chai tests via ts-node
-- **No linter configured**
+- **Build**: `npm run build` — cleans `dist/` and compiles ESM (`dist/esm`) and CommonJS (`dist/cjs`)
+- **Test**: `npm test` — runs Vitest
+- **Typecheck**: `npm run typecheck`
+- **Lint**: `npm run lint` — ESLint flat config
+- **Format**: `npm run format` — Prettier
 
 ## Architecture
 
@@ -20,12 +22,12 @@ EventEmitter (`@jkelio/event-emitter`) is a TypeScript library for event-driven 
 - `src/lib/utils.ts` — helper utilities (createName, hasOwnProperty)
 - `src/index.ts` — public API exports
 
-Tests live in `test/lib/` and mirror the source structure (`*.spec.ts`).
+Tests live in `test/lib/` and mirror the source structure (`*.test.ts`).
 
 ## Conventions
 
-- TypeScript with strict mode, targeting ES6, CommonJS output
+- TypeScript with strict mode, targeting ES2020
+- Relative imports need the `.js` extension, otherwise the ESM output breaks in Node
 - Generic type parameter `<T>` for type-safe events
 - camelCase for functions/methods
-- Mocha + Chai for testing (no linting)
-- CI via Travis CI (node stable)
+- CI via GitHub Actions

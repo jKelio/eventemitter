@@ -1,4 +1,4 @@
-import { EventEmitter } from "./event-emitter";
+import { EventEmitter } from './event-emitter.js';
 
 export class EventEmitterFactory {
   static createEventEmitter<T = unknown>(): EventEmitter<T> {
