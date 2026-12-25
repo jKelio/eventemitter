@@ -52,6 +52,29 @@ describe('EventEmitter', () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
+  it('should keep other handlers of the same event after unsubscribe', async () => {
+    const emitter = new EventEmitter<(...args: unknown[]) => void>();
+    const removed = vi.fn();
+    const kept = vi.fn();
+
+    emitter.subscribe('test', removed);
+    emitter.subscribe('test', kept);
+    emitter.unsubscribe('test', removed);
+    await emitter.emit('test', 'data');
+
+    expect(removed).not.toHaveBeenCalled();
+    expect(kept).toHaveBeenCalledWith('data');
+  });
+
+  it('should reject when a handler throws', async () => {
+    const emitter = new EventEmitter<(...args: unknown[]) => void>();
+    emitter.subscribe('test', () => {
+      throw new Error('boom');
+    });
+
+    await expect(emitter.emit('test')).rejects.toThrow('boom');
+  });
+
   it('should unsubscribe all handlers for a named event', async () => {
     const emitter = new EventEmitter<(...args: unknown[]) => void>();
     const handler1 = vi.fn();

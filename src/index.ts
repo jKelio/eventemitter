@@ -1,6 +1,7 @@
 import { EventEmitter } from "./lib/event-emitter";
 import { EventEmitterFactory } from "./lib/event-emitter.factory";
-import { EventSubject } from "@jkelio/event-observer/dist/lib/event-subject";
+import type { EventSubject } from "./lib/event-subject";
 import { createName, hasOwnProperty } from "./lib/utils";
 
-export { EventEmitter, EventEmitterFactory, EventSubject, createName, hasOwnProperty };
+export { EventEmitter, EventEmitterFactory, createName, hasOwnProperty };
+export type { EventSubject };
